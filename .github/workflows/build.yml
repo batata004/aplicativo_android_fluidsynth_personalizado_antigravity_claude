@@ -27,7 +27,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Compilar APK assinado
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: gradle :app:assembleRelease --no-daemon --max-workers=2 --stacktrace
 
       - uses: actions/upload-artifact@v6
         with:
