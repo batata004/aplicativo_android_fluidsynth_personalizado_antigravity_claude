@@ -6,7 +6,7 @@ Sintetizador SoundFont (FluidSynth 2.6.3) para Android, controlado por outro app
   está instalado (não precisa abrir nem "ligar" nada). Quando um app MIDI abre a porta, o sistema inicia o
   serviço, o áudio liga sozinho e a tela mostra "App MIDI conectado".
 - Importa vários `.sf2` / `.sf3`; escolhe SoundFont + instrumento para cada um dos 16 canais MIDI
-- Reverb global: liga/desliga, sala, amortecimento, largura, nível e envio (CC 91) nos 16 canais
+- Reverb global: liga/desliga, sala, amortecimento, intensidade de estéreo, nível e envio (CC 91) nos 16 canais
 - Tudo (SoundFonts, canais, reverb, volume) fica salvo
 
 ## Gerar o APK
@@ -25,3 +25,10 @@ Suba o projeto (com a pasta `.github`) para um repositório **privado** no GitHu
   são carregados na RAM. Os outros carregam na hora em que você escolhe um instrumento deles.
 - Sliders de volume/reverb não gravam mais no disco a cada movimento (só ao soltar) e não chamam o synth na thread principal.
 - A tela mostra "CPU x% • n vozes" (se a CPU ficar perto de 100% quando trava, o gargalo é o DSP; aumente os buffers/reduza polifonia).
+
+## Comportamento dos canais e reverb (v0.4)
+- Remover um SoundFont **não** limpa os canais: ficam com `⚠ banco:preset nome • arquivo` no estilo de canal vazio.
+  Ao importar um SoundFont, os canais com ⚠ são religados automaticamente se ele tiver um instrumento com
+  exatamente o mesmo nome, banco e preset.
+- Canal com instrumento carregado aparece com cores invertidas.
+- Reverb sempre abre com: sala 0.8, amortecimento 0, intensidade de estéreo 0, nível 0.2 (só o liga/desliga é lembrado).
