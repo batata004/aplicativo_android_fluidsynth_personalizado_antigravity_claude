@@ -31,4 +31,4 @@ Suba o projeto (com a pasta `.github`) para um repositório **privado** no GitHu
   Ao importar um SoundFont, os canais com ⚠ são religados automaticamente se ele tiver um instrumento com
   exatamente o mesmo nome, banco e preset.
 - Canal com instrumento carregado aparece com cores invertidas.
-- Reverb sempre abre com: sala 0.8, amortecimento 0, intensidade de estéreo 0, nível 0.2 (só o liga/desliga é lembrado).
+- Reverb sempre abre com: sala 0.8, amortecimento 0, intensidade de estéreo 0, nível 0.2 (o reverb sempre abre ligado e recolhido).
